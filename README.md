@@ -21,7 +21,7 @@ The container runs both processes under `supervisord` and is designed for Unraid
 
 - `3000/tcp` - Hermes Workspace UI
 - `8642/tcp` - Hermes Agent gateway
-- `9119/tcp` - Reserved/metrics exposure
+- `9119/tcp` - Optional metrics/telemetry exposure
 
 ### Volumes
 

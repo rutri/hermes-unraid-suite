@@ -1,4 +1,5 @@
 FROM node:20-bookworm-slim AS workspace-build
+ARG HERMES_WORKSPACE_REF=main
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates \
@@ -6,7 +7,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
-RUN git -c http.sslCAInfo=/etc/ssl/certs/ca-certificates.crt clone --depth 1 https://github.com/outsourc-e/hermes-workspace.git workspace
+RUN git -c http.sslCAInfo=/etc/ssl/certs/ca-certificates.crt clone --depth 1 --no-checkout https://github.com/outsourc-e/hermes-workspace.git workspace \
+    && cd workspace \
+    && git -c http.sslCAInfo=/etc/ssl/certs/ca-certificates.crt fetch --depth 1 origin "${HERMES_WORKSPACE_REF}" \
+    && git checkout FETCH_HEAD
 
 WORKDIR /src/workspace
 RUN npm ci \
@@ -22,6 +26,11 @@ RUN apt-get update \
         nodejs \
         npm \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=workspace-build /usr/local/bin/node /usr/local/bin/node
+COPY --from=workspace-build /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 ENV HERMES_HOME=/opt/data \
     PATH=/opt/hermes-venv/bin:$PATH \
