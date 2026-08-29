@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>hermes-suite</Name>
+  <Repository>ghcr.io/rutri/hermes-suite:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/rutri/hermes-unraid-suite/issues</Support>
+  <Project>https://github.com/rutri/hermes-unraid-suite</Project>
+  <Overview>[b]Hermes Suite on Unraid[/b]\n\nHermes Suite bundles the [i]hermes-agent[/i] gateway backend and [i]hermes-workspace[/i] web frontend in one container managed by supervisord.\n\n[list]\n[*]Workspace UI: [b]port 3000[/b]\n[*]Gateway API: [b]port 8642[/b]\n[*]Persistent app data under [b]/opt/data[/b]\n[/list]\n\nSet [b]HERMES_PASSWORD[/b] before first launch.</Overview>
+  <Category>AI: Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:3000]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/rutri/hermes-unraid-suite/main/templates/hermes-suite.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/rutri/hermes-unraid-suite/main/assets/hermes-suite.png</Icon>
+
+  <Config Name="Workspace HTTP Port" Target="3000" Default="3000" Mode="tcp" Description="Port for Hermes Workspace web UI" Type="Port" Display="always" Required="true" Mask="false">3000</Config>
+  <Config Name="Gateway API Port" Target="8642" Default="8642" Mode="tcp" Description="Port for Hermes gateway daemon" Type="Port" Display="always" Required="true" Mask="false">8642</Config>
+  <Config Name="Hermes Data Path" Target="/opt/data" Default="/mnt/user/appdata/hermes-suite" Mode="rw" Description="Persistent storage for Hermes runtime data" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/hermes-suite</Config>
+  <Config Name="Hermes Password" Target="HERMES_PASSWORD" Default="" Mode="" Description="Required password for Hermes access" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+</Container>
